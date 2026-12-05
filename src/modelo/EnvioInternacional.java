@@ -2,8 +2,8 @@ package modelo;
 
 public class EnvioInternacional extends Envio {
 
-    public EnvioInternacional(String id, Paquete[] paquetes) {
-        super(id, paquetes);
+    public EnvioInternacional(int codigo, Paquete[] paquetes) {
+        super(codigo, paquetes);
     }
 
     protected void calcularCosto() {

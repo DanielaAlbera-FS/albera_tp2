@@ -2,8 +2,8 @@ package modelo;
 
 public class EnvioEstandar extends Envio {
 
-    public EnvioEstandar(String id, Paquete[] paquetes) {
-        super(id, paquetes);
+    public EnvioEstandar(int codigo, Paquete[] paquetes) {
+        super(codigo, paquetes);
     }
 
     protected void calcularCosto() {

@@ -5,16 +5,16 @@ import java.util.ArrayList;
 
 public abstract class Envio {
 
-    private String id;
+    private int codigo; // codigo de seguimiento: identifica al envio en RegistroCentral
     protected Paquete[] paquetes;
     protected double costo;
     private ArrayList<Movimiento> historialDeMovimientos;
 
-    public Envio(String id, Paquete[] paquetes) {
+    public Envio(int codigo, Paquete[] paquetes) {
         if (paquetes == null || paquetes.length == 0) {
             throw new IllegalArgumentException("Un envio no puede registrarse sin paquetes.");
         }
-        this.id = id;
+        this.codigo = codigo;
         this.paquetes = paquetes;
         this.historialDeMovimientos = new ArrayList<>();
         calcularCosto();
@@ -22,18 +22,18 @@ public abstract class Envio {
 
     protected abstract void calcularCosto();
 
-    public String getId() {
-        return this.id;
+    public int getCodigo() { // lo necesita RegistroCentral como clave del HashMap
+        return this.codigo;
     }
 
     // ---------- Acciones del envio ----------
 
     public void recibir(Sucursal sucursal) { // ahora es void: si falla, lanza excepcion
         if (estaFinalizado()) {
-            throw new IllegalStateException("El envio " + this.id + " ya fue entregado: no puede recibirse.");
+            throw new IllegalStateException("El envio " + this.codigo + " ya fue entregado: no puede recibirse.");
         }
         if (estaEnSucursal()) {
-            throw new IllegalStateException("El envio " + this.id + " ya esta en una sucursal: debe despacharse antes de recibirse de nuevo.");
+            throw new IllegalStateException("El envio " + this.codigo + " ya esta en una sucursal: debe despacharse antes de recibirse de nuevo.");
         }
         for (Paquete paquete : paquetes) {
             if (paquete != null) {
@@ -45,13 +45,13 @@ public abstract class Envio {
 
     public void despachar(Sucursal sucursal) {
         if (estaFinalizado()) {
-            throw new IllegalStateException("El envio " + this.id + " ya fue entregado: no puede despacharse.");
+            throw new IllegalStateException("El envio " + this.codigo + " ya fue entregado: no puede despacharse.");
         }
         if (!estaEnSucursal()) {
-            throw new IllegalStateException("El envio " + this.id + " no esta en una sucursal: debe recibirse antes de despacharse.");
+            throw new IllegalStateException("El envio " + this.codigo + " no esta en una sucursal: debe recibirse antes de despacharse.");
         }
         if (!estaEn(sucursal)) {
-            throw new IllegalStateException("Movimiento incoherente: el envio " + this.id + " no esta en " + sucursal + ".");
+            throw new IllegalStateException("Movimiento incoherente: el envio " + this.codigo + " no esta en " + sucursal + ".");
         }
         for (Paquete paquete : paquetes) {
             if (paquete != null) {
@@ -63,7 +63,7 @@ public abstract class Envio {
 
     public void entregar(Sucursal sucursal) { // accion nueva: antes la entrega pasaba sola dentro de recibir
         if (!estaEnViaje()) {
-            throw new IllegalStateException("El envio " + this.id + " no puede entregarse porque no fue despachado.");
+            throw new IllegalStateException("El envio " + this.codigo + " no puede entregarse porque no fue despachado.");
         }
         for (Paquete paquete : paquetes) {
             if (paquete != null) {
@@ -92,7 +92,7 @@ public abstract class Envio {
 
     public Movimiento obtenerUltimoMovimiento() {
         if (historialDeMovimientos.isEmpty()) {
-            throw new IllegalStateException("El envio " + this.id + " todavia no tiene movimientos.");
+            throw new IllegalStateException("El envio " + this.codigo + " todavia no tiene movimientos.");
         }
         return historialDeMovimientos.get(historialDeMovimientos.size() - 1);
     }
@@ -136,6 +136,6 @@ public abstract class Envio {
     }
 
     public String toString() {
-        return "Envio [" + this.id + "] | Costo: $" + this.costo;
+        return "Envio [" + this.codigo + "] | Costo: $" + this.costo;
     }
 }

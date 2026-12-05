@@ -2,8 +2,8 @@ package modelo;
 
 public class EnvioExpress extends Envio {
 
-    public EnvioExpress(String id, Paquete[] paquetes) {
-        super(id, paquetes);
+    public EnvioExpress(int codigo, Paquete[] paquetes) {
+        super(codigo, paquetes);
     }
 
     protected void calcularCosto() {
